@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>运动装备分类 | 校园运动装备租赁</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+    <nav class="nav-links">
+      <a class="menu-item" href="index.html">首页</a>
+      <a class="menu-item" href="orders.html">我的订单</a>
+      <a class="menu-item" href="profile.html">个人中心</a>
+    </nav>
+  </header>
+
+  <main class="container product-list">
+    <h1 class="section-title">运动装备分类</h1>
+    <div class="category-filters">
+      <button class="pill active">全部</button>
+      <button class="pill">篮球</button>
+      <button class="pill">羽毛球</button>
+      <button class="pill">跑步</button>
+      <button class="pill">健身</button>
+      <button class="pill">露营</button>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+    <article class="card">
+      <div class="product-image-box">
+        <img src="assets/images/p-basketball.jpg" alt="篮球" />
+      </div>
+      <h3>室外比赛篮球（7号）</h3>
+      <p>价格：30元/天</p>
+    </article>
+    <article class="card">
+      <div class="product-image-box">
+        <img src="assets/images/p-badminton.jpg" alt="羽毛球拍" />
+      </div>
+      <h3>碳素羽毛球拍套装</h3>
+      <p>价格：20元/天</p>
+    </article>
+    <article class="card">
+      <div class="product-image-box">
+        <img src="assets/images/p-treadmill.jpg" alt="折叠跑步机" />
+      </div>
+      <h3>折叠跑步机</h3>
+      <p>价格：20元/天</p>
+    </article>
+    <article class="card">
+      <div class="product-image-box">
+        <img src="assets/images/p-dumbbell.jpg" alt="哑铃" />
+      </div>
+      <h3>可调哑铃 20kg</h3>
+      <p>价格：25元/天</p>
+    </article>
+    <article class="card">
+      <div class="product-image-box">
+        <img src="assets/images/p-tent.jpg" alt="帐篷" />
+      </div>
+      <h3>露营帐篷 2-3 人</h3>
+      <p>价格：35元/天</p>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background-image:url('assets/images/p-basketball.jpg')">
+      </div>
+      <h3>室外比赛篮球（7号）</h3>
+      <p>价格：30元/天</p>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background-image:url('assets/images/p-badminton.jpg')"></div>
+      <h3>碳素羽毛球拍套装</h3>
+      <p>价格：20元/天</p>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background-image:url('assets/images/p-treadmill.jpg')"></div>
+      <h3>折叠跑步机</h3>
+      <p>价格：20元/天</p>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background-image:url('assets/images/p-dumbbell.jpg')"></div>
+      <h3>可调哑铃 20kg</h3>
+      <p>价格：25元/天</p>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background-image:url('assets/images/p-tent.jpg')"></div>
+      <h3>露营帐篷 2-3 人</h3>
+      <p>价格：35元/天</p>
+    </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script>
+  // 演示用的产品数据
+  const demoProducts = [
+    {id:1, name:'室外比赛篮球（7号）', cat:'篮球', price:30, stock:12, img:'assets/images/p-basketball.jpg'},
+    {id:2, name:'碳素羽毛球拍套装', cat:'羽毛球', price:20, stock:8, img:'assets/images/p-badminton.jpg'},
+    {id:3, name:'可调哑铃 20kg', cat:'健身', price:25, stock:5, img:'assets/images/p-dumbbell.jpg'},
+    {id:4, name:'露营帐篷 2-3 人', cat:'露营', price:35, stock:9, img:'assets/images/p-tent.jpg'},
+    {id:5, name:'折叠跑步机', cat:'跑步', price:20, stock:8, img:'assets/images/p-treadmill.jpg'},
+    {id:6, name:'网球拍+球套装', cat:'羽毛球', price:22, stock:10, img:'assets/images/p-tennis.jpg'},
+    {id:7, name:'瑜伽垫', cat:'健身', price:10, stock:20, img:'assets/images/p-yoga.jpg'},
+    {id:8, name:'室内乒乓球拍套装', cat:'兵乓球', price:16,  stock:8, img:'assets/images/p-pingpong.jpg'}
+  ];
+
+  // 将首页“运动分类”导航中的 hash 映射到这里的分类名称
+  const hashToCategory = {
+    basketball: '篮球',
+    football: '篮球',       // 目前示例中没有单独的足球商品，这里暂时也归为“球类/篮球”
+    volleyball: '篮球',
+    tennis: '羽毛球',
+    badminton: '羽毛球',
+    tabletennis: '兵乓球',
+    camping: '露营',
+    running: '跑步',
+    dumbbell: '健身',
+    yoga: '健身'
+  };
+
+  function getInitialCategory() {
+    const hash = window.location.hash.replace('#', '').trim();
+    if (!hash) return '全部';
+    return hashToCategory[hash] || '全部';
+  }
+
+  function renderProducts(category = '全部') {
+    const filteredProducts =
+      category === '全部'
+        ? demoProducts
+        : demoProducts.filter(p => p.cat === category);
+
+    const grid = document.getElementById('product-grid');
+    grid.innerHTML = filteredProducts.map(product => `
+      <article class="card">
+        <div class="thumb" style="background-image:url('${product.img}')"></div>
+        <div class="content">
+          <h3>${product.name}</h3>
+          <div class="meta">
+            <span>价格: ¥${product.price}/天</span>
+            <span>库存: ${product.stock}</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm" href="product-detail.html?id=${product.id}">查看详情</a>
+            <a class="btn btn-sm outline" href="checkout.html?id=${product.id}">下单</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // 初始化：根据 URL hash 决定默认分类（从首页导航点击时生效）
+  const initialCategory = getInitialCategory();
+  const pillButtons = document.querySelectorAll('.pill');
+
+  pillButtons.forEach(btn => {
+    if (btn.textContent === initialCategory) {
+      pillButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  });
+
+  // 如果 hash 没有对应分类，则默认“全部”
+  renderProducts(initialCategory);
+
+  // 点击分类按钮时切换分类
+  pillButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      pillButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      renderProducts(button.textContent || '全部');
+      // 同步更新地址栏的 hash（可选）
+      const reverseMap = {
+        '篮球': 'basketball',
+        '羽毛球': 'badminton',
+        '跑步': 'running',
+        '健身': 'dumbbell',
+        '露营': 'camping'
+      };
+      const newHash = reverseMap[button.textContent.trim()];
+      if (newHash) {
+        history.replaceState(null, '', '#'+newHash);
+      } else {
+        history.replaceState(null, '', location.pathname);
+      }
+    });
+  });
+</script>
+</body>
+</html>

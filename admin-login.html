@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员登录 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="page-admin-login">
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+  </header>
+
+  <main class="admin-login-main">
+    <section class="admin-login-card">
+      <h1>管理员登录</h1>
+      <p>仅限系统管理员访问的后台入口。</p>
+      <form id="admin-login-form" class="form" novalidate>
+        <div class="form-group">
+          <label for="admin-account">管理员账号</label>
+          <input type="text" id="admin-account" placeholder="请输入管理员账号" required />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">密码</label>
+          <input type="password" id="admin-password" placeholder="请输入密码" required minlength="6" />
+        </div>
+        <button type="submit" class="btn full">登录后台</button>
+        <p class="form-tip">演示版本未接通真实后台接口，可根据需要扩展。</p>
+        <p class="form-link"><a href="index.html">返回前台首页</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('admin-login-form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const acc = document.getElementById('admin-account').value.trim();
+      const pwd = document.getElementById('admin-password').value.trim();
+      if (!acc || !pwd) {
+        alert('请输入完整的管理员账号和密码');
+        return;
+      }
+      // 仅作为演示，实际项目应接入安全的后台认证
+      alert('管理员登录成功（演示）');
+      location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>

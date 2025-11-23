@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+  </header>
+
+  <main class="form-container">
+    <h1>登录</h1>
+    <form id="login-form" class="form" novalidate>
+      <div class="form-group">
+        <label for="login-email">邮箱/学号</label>
+        <input type="text" id="login-email" required placeholder="请输入邮箱或学号" />
+        <small class="hint"></small>
+      </div>
+      <div class="form-group">
+        <label for="login-password">密码</label>
+        <input type="password" id="login-password" required placeholder="请输入密码" minlength="6"/>
+        <small class="hint"></small>
+      </div>
+      <button type="submit" class="btn">登录</button>
+      <p class="form-link"><a href="register.html">没有账号？立即注册</a></p>
+      <p class="form-link"><a href="forget-password.html">忘记密码？</a></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

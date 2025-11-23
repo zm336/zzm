@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产品详情 | 校园运动装备租赁</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+    <nav class="nav-links">
+      <a class="menu-item" href="index.html">首页</a>
+      <a class="menu-item" href="orders.html">我的订单</a>
+      <a class="menu-item" href="profile.html">个人中心</a>
+    </nav>
+  </header>
+
+  <main class="container product-detail">
+    <h1 class="section-title">产品详情</h1>
+    <div class="product-card">
+      <div class="product-img" id="product-img"></div>
+      <div class="product-info">
+        <h2 id="product-name">产品名称</h2>
+        <div class="meta">
+          <span id="product-category">分类</span>
+          <span id="product-stock">库存 10</span>
+        </div>
+        <div class="price-line">
+          <span class="price" id="product-price">¥30 / 天</span>
+          <span class="per">/ 天</span>
+        </div>
+        <p id="product-description">
+          这里是产品的详细描述信息，涵盖产品的特点、使用说明等。
+        </p>
+        <button id="add-to-cart" class="btn">加入购物车</button>
+        <button id="rent-now" class="btn">立即租赁</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script>
+    // —— 简易数据 ——
+    const demoProduct = { id: 1, name: '室外比赛篮球（7号）', cat: '篮球', price: 30, stock: 12, img: 'assets/images/p-basketballjpg', description: '适合室外比赛的篮球，坚固耐用，适合各种天气条件使用。' };
+
+    // —— 动态填充产品详情 ——
+    document.getElementById('product-img').style.backgroundImage = `url('${demoProduct.img}')`;
+    document.getElementById('product-name').textContent = demoProduct.name;
+    document.getElementById('product-category').textContent = demoProduct.cat;
+    document.getElementById('product-stock').textContent = `库存 ${demoProduct.stock}`;
+    document.getElementById('product-price').textContent = `¥${demoProduct.price}`;
+    document.getElementById('product-description').textContent = demoProduct.description;
+
+    // —— 动作 ——
+    document.getElementById('add-to-cart').addEventListener('click', () => {
+      alert('已加入购物车（模拟）');
+    });
+    document.getElementById('rent-now').addEventListener('click', () => {
+      location.href = 'checkout.html?id=' + demoProduct.id;
+    });
+  </script>
+</body>
+
+</html>

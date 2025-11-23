@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+  </header>
+
+  <main class="form-container">
+    <h1>注册</h1>
+    <form id="register-form" class="form" novalidate>
+      <div class="form-group">
+        <label for="reg-email">邮箱</label>
+        <input type="email" id="reg-email" required placeholder="请输入有效的邮箱" />
+        <small class="hint"></small>
+      </div>
+      <div class="form-group">
+        <label for="reg-student">学号（可选）</label>
+        <input type="text" id="reg-student" placeholder="请输入学号（若无可留空）" />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">密码</label>
+        <input type="password" id="reg-password" required minlength="6" placeholder="至少 6 位，含字母与数字建议" />
+        <small class="hint"></small>
+      </div>
+      <div class="form-group">
+        <label for="reg-confirm">确认密码</label>
+        <input type="password" id="reg-confirm" required minlength="6" placeholder="请再次输入密码" />
+        <small class="hint"></small>
+      </div>
+      <button type="submit" class="btn">注册</button>
+      <p class="form-link"><a href="login.html">已有账号？立即登录</a></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

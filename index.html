@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <style>
+    .carousel {
+      width: 100%;
+      /* Ensure the carousel takes full width */
+      height: 400px;
+      /* Adjust the height to fit your design */
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel img {
+      width: 100%;
+      /* Ensure the images take full width of the carousel */
+      height: 100%;
+      /* Make the images stretch to fit the height */
+      object-fit: cover;
+      /* Ensure images cover the area without distorting the aspect ratio */
+    }
+
+    /* Ensure the carousel doesn't break on large screens */
+    @media (min-width: 1200px) {
+      .carousel {
+        height: 500px;
+        /* Adjust height for larger screens */
+      }
+    }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园运动装备租赁 | 首页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+  <!-- 顶部公告条 -->
+  <div class="topbar">
+    <span>开学季 | 学生专享租赁 8 折 · 支持校内自提</span>
+    <a class="topbar-link" href="login.html">登录</a>
+    <a class="topbar-link" href="register.html">注册</a>
+  </div>
+
+  <!-- 导航 -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+    <nav class="nav-links">
+      <div class="menu-item has-mega">
+        <a href="product-list.html">运动分类</a>
+        <!-- mega menu -->
+        <div class="mega">
+          <div class="mega-col">
+            <h4>球类</h4>
+            <a href="product-list.html#basketball">篮球</a>
+            <a href="product-list.html#football">足球</a>
+            <a href="product-list.html#volleyball">排球</a>
+            <a href="product-list.html#tennis">网球</a>
+          </div>
+          <div class="mega-col">
+            <h4>球拍/户外</h4>
+            <a href="product-list.html#badminton">羽毛球</a>
+            <a href="product-list.html#tabletennis">乒乓</a>
+            <a href="product-list.html#camping">露营</a>
+            <a href="product-list.html#running">跑步</a>
+          </div>
+          <div class="mega-col">
+            <h4>健身</h4>
+            <a href="product-list.html#dumbbell">哑铃</a>
+            <a href="product-list.html#yoga">瑜伽</a>
+          </div>
+          <div class="mega-col featured">
+            <h4>热门推荐</h4>
+            <div class="featured-card">
+              <div class="tag">HOT</div>
+              <p>篮球套装 · 含球/打气筒/护具</p>
+              <a class="btn btn-sm" href="product-detail.html">查看</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="menu-item" href="orders.html">我的订单</a>
+      <a class="menu-item" href="profile.html">个人中心</a>
+      <a class="menu-item" href="admin-login.html">管理员</a>
+    </nav>
+
+    <div class="search">
+      <input type="text" id="search-input" placeholder="搜索：篮球 / 羽毛球拍 / 瑜伽垫…" />
+      <button id="search-btn" aria-label="搜索">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"></circle>
+          <line x1="16.65" y1="16.65" x2="22" y2="22" stroke="currentColor" stroke-width="2"></line>
+        </svg>
+      </button>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="展开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- 轮播/英雄区 -->
+  <section class="hero">
+    <div class="slider" id="slider">
+      <div class="slide active" style="--bg:url('assets/images/hero1.jpg')">
+        <img src="assets/images/hero1.jpg" alt="">
+        <div class="slide-content">
+          <h1>开学焕新 · 运动不设限</h1>
+          <p>人气装备 3 天起租 · 信用免押</p>
+          <a class="btn" href="product-list.html">立即选购</a>
+        </div>
+      </div>
+      <div class="slide" style="--bg:url('assets/images/hero2.jpg')">
+        <img src="assets/images/hero2.jpg" alt="">
+        <div class="slide-content">
+          <h1>球场高光 · 全场皆焦点</h1>
+          <p>篮球/足球/排球套装 · 校队推荐</p>
+          <a class="btn outline" href="product-list.html#basketball">查看篮球</a>
+        </div>
+      </div>
+      <div class="slide" style="--bg:url('assets/images/hero3.jpg')">
+        <img src="assets/images/hero3.jpg" alt="">
+        <div class="slide-content">
+
+          <h1>轻装上阵 · 随租随用</h1>
+          <p>露营&跑步 · 周末出行搭子</p>
+          <a class="btn" href="product-list.html#camping">去露营</a>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="slider-dots"></div>
+    <button class="slider-arrow prev" id="prev">&#10094;</button>
+    <button class="slider-arrow next" id="next">&#10095;</button>
+  </section>
+
+  <!-- 分类入口 -->
+  <section class="categories container">
+    <h2 class="section-title">按分类选租</h2>
+    <div class="cat-grid">
+      <a class="cat-card" href="product-list.html#basketball">
+        <div class="cat-bg" style="--bg:url('assets/images/篮球.jpg') ">
+          <img src="assets/images/p-basketball.jpg" alt="">
+        </div>
+
+        <span>篮球</span>
+      </a>
+      <a class="cat-card" href="product-list.html#badminton">
+        <div class="cat-bg" style="--bg:url('assets/images/羽毛球拍.jpg')">
+          <img src="assets/images/p-badminton.jpg" alt="">
+        </div>
+
+        <span>羽毛球</span>
+      </a>
+      <a class="cat-card" href="product-list.html#fitness">
+        <div class="cat-bg" style="--bg:url('assets/images/cat-fitness.jpg')">
+          <img src="assets/images/p-dumbbell.jpg" alt="">
+        </div>
+
+        <span>健身</span>
+      </a>
+      <a class="cat-card" href="product-list.html#camping">
+        <div class="cat-bg" style="--bg:url('assets/images/cat-camp.jpg')">
+          <img src="assets/images/p-tent.jpg" alt="">
+        </div>
+
+        <span>露营</span>
+      </a>
+      <a class="cat-card" href="product-list.html#running">
+        <div class="cat-bg" style="--bg:url('assets/images/cat-run.jpg')">
+          <img src="assets/images/p-treadmill.jpg" alt="">
+        </div>
+        <span>跑步</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 商品列表（示例） -->
+  <section class="products container">
+    <div class="section-head">
+      <h2 class="section-title">热租装备</h2>
+      <div class="filters">
+        <select id="sort-select" aria-label="排序">
+          <option value="hot">按热度</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+        </select>
+        <div class="pills">
+          <button class="pill active">全部</button>
+          <button class="pill">篮球</button>
+          <button class="pill">羽毛球</button>
+          <button class="pill">健身</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+      <!-- 使用占位数据，纯前端演示 -->
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <div>
+        <h4>服务与支持</h4>
+        <a href="#">租赁流程</a>
+        <a href="#">取还点</a>
+        <a href="#">售后与保养</a>
+      </div>
+      <div>
+        <h4>校园合作</h4>
+        <a href="#">学生折扣</a>
+        <a href="#">社团合作</a>
+        <a href="#">校队租赁</a>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <a href="#">平台介绍</a>
+        <a href="#">隐私与条款</a>
+        <a href="#">联系我们</a>
+      </div>
+      <div class="newsletter">
+        <h4>订阅更新</h4>
+        <div class="newsletter-box">
+          <input type="email" placeholder="输入邮箱获取优惠" />
+          <button class="btn btn-sm">订阅</button>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2025 校园运动装备租赁 | 设计参考 ROG 风格（纯静态示例）</div>
+  </footer>
+
+  <button class="back-to-top" id="backTop" aria-label="回到顶部">↑</button>
+
+  <script src="assets/script.js"></script>
+</body>
+
+</html>

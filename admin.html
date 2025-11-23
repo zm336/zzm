@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员控制台 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="page-admin">
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">ADMIN</span>
+    </a>
+    <nav class="nav-links">
+      <a class="menu-item" href="admin.html">概览</a>
+      <a class="menu-item" href="orders.html">订单列表</a>
+      <a class="menu-item" href="product-list.html">装备管理</a>
+      <a class="menu-item" href="index.html">返回前台</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-header">
+      <div>
+        <h1>管理控制台</h1>
+        <p>快速了解今天的订单与装备情况。</p>
+      </div>
+    </section>
+
+    <section class="admin-layout">
+      <!-- 左侧：统计卡片 -->
+      <div class="admin-cards">
+        <div class="admin-card">
+          <div class="admin-card-label">今日新增订单</div>
+          <div class="admin-card-num">5</div>
+          <div class="admin-card-sub">包含 2 个待处理、3 个已完成</div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-label">本周订单</div>
+          <div class="admin-card-num">18</div>
+          <div class="admin-card-sub">较上周提升 12%</div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-label">热门装备</div>
+          <div class="admin-card-sub">羽毛球拍套装 · 户外帐篷 · 瑜伽垫</div>
+        </div>
+      </div>
+
+      <!-- 右侧：常用操作 -->
+      <aside class="admin-actions">
+        <h2>常用操作</h2>
+        <a class="admin-link" href="orders.html">查看 / 审核用户订单</a>
+        <a class="admin-link" href="product-list.html">调整装备库存与租赁价格</a>
+        <a class="admin-link" href="index.html">返回前台首页</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁 · 管理后台</div>
+  </footer>
+</body>
+</html>

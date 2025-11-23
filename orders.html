@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的订单 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="page-orders">
+  <!-- 顶部导航保持与其它页面一致 -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+    <nav class="nav-links">
+      <a class="menu-item" href="index.html">首页</a>
+      <a class="menu-item" href="product-list.html">装备列表</a>
+      <a class="menu-item" href="orders.html">我的订单</a>
+      <a class="menu-item" href="profile.html">个人中心</a>
+    </nav>
+  </header>
+
+  <main class="orders-main">
+    <section class="orders-header">
+      <div>
+        <h1>我的订单</h1>
+        <p>查看近期的租赁记录和当前订单状态。</p>
+      </div>
+      <div class="orders-header-right">
+        <input type="text" class="orders-search" placeholder="搜索订单号 / 装备名称 / 状态…" />
+      </div>
+    </section>
+
+    <section class="orders-layout">
+      <!-- 左侧：订单列表 -->
+      <div class="orders-list">
+        <!-- 示例订单 1 -->
+        <article class="order-card" data-status="完成" data-keywords="羽毛球拍套装 已完成 2025-11-09">
+          <div class="order-card-top">
+            <div>
+              <div class="order-title">羽毛球拍套装（2 拍 3 球）</div>
+              <div class="order-meta">订单号：20251119001 · 租赁日期：2025-11-10 至 2025-11-12 · 数量：1 套</div>
+            </div>
+            <span class="order-status status-done">已完成</span>
+          </div>
+          <div class="order-card-bottom">
+            <span class="order-price">总额：¥ 48</span>
+            <span class="order-time">下单时间：2025-11-09 20:18</span>
+          </div>
+        </article>
+
+        <!-- 示例订单 2 -->
+        <article class="order-card" data-status="进行中" data-keywords="户外双人帐篷 进行中 2025-11-17">
+          <div class="order-card-top">
+            <div>
+              <div class="order-title">户外双人帐篷</div>
+              <div class="order-meta">订单号：20251119002 · 租赁日期：2025-11-18 至 2025-11-20 · 数量：1 顶</div>
+            </div>
+            <span class="order-status status-running">进行中</span>
+          </div>
+          <div class="order-card-bottom">
+            <span class="order-price">总额：¥ 150</span>
+            <span class="order-time">下单时间：2025-11-17 09:30</span>
+          </div>
+        </article>
+
+        <!-- 示例订单 3 -->
+        <article class="order-card" data-status="待取件" data-keywords="瑜伽垫 待取件 2025-11-19">
+          <div class="order-card-top">
+            <div>
+              <div class="order-title">瑜伽垫</div>
+              <div class="order-meta">订单号：20251119003 · 租赁日期：2025-11-21 至 2025-11-21 · 数量：2 块</div>
+            </div>
+            <span class="order-status status-pending">待取件</span>
+          </div>
+          <div class="order-card-bottom">
+            <span class="order-price">总额：¥ 16</span>
+            <span class="order-time">下单时间：2025-11-19 14:02</span>
+          </div>
+        </article>
+
+        <p class="orders-tip">以上为示例数据，接入后端后可替换为真实订单信息。</p>
+      </div>
+
+      <!-- 右侧：统计概览 -->
+      <aside class="orders-aside">
+        <div class="orders-summary-card">
+          <h2>订单概览</h2>
+          <div class="orders-summary-grid">
+            <div class="summary-item">
+              <div class="summary-number">3</div>
+              <div class="summary-label">全部订单</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-number">1</div>
+              <div class="summary-label">进行中</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-number">1</div>
+              <div class="summary-label">待取件</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-number">1</div>
+              <div class="summary-label">已完成</div>
+            </div>
+          </div>
+          <p class="orders-aside-text">温馨提示：取还装备时请携带校园卡或学生证，以便核验身份。</p>
+          <a class="btn full" href="product-list.html">继续租赁装备</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script>
+    // 简单本地搜索：根据关键字隐藏/显示订单卡片
+    const searchInput = document.querySelector('.orders-search');
+    const cards = Array.from(document.querySelectorAll('.order-card'));
+
+    searchInput?.addEventListener('input', () => {
+      const kw = searchInput.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const text = (card.dataset.keywords || card.textContent || '').toLowerCase();
+        card.style.display = !kw || text.includes(kw) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

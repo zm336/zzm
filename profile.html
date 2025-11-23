@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人中心 | 校园运动装备租赁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="page-profile">
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">SPORTS</span><span class="logo-sub">RENTAL</span>
+    </a>
+    <nav class="nav-links">
+      <a class="menu-item" href="index.html">首页</a>
+      <a class="menu-item" href="product-list.html">装备列表</a>
+      <a class="menu-item" href="orders.html">我的订单</a>
+      <a class="menu-item" href="profile.html">个人中心</a>
+    </nav>
+  </header>
+
+  <main class="profile-main">
+    <section class="profile-header">
+      <div>
+        <h1>个人中心</h1>
+        <p>查看账号信息与租赁概览。</p>
+      </div>
+      <button class="btn ghost" id="btn-logout">退出登录</button>
+    </section>
+
+    <section class="profile-layout">
+      <!-- 左侧：个人信息 -->
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div>
+            <div class="profile-name" id="profile-email">user@example.com</div>
+            <div class="profile-sub" id="profile-stu">学号：未填写</div>
+          </div>
+        </div>
+        <div class="profile-lines">
+          <div class="line">
+            <span>会员等级</span>
+            <span>普通用户</span>
+          </div>
+          <div class="line">
+            <span>绑定邮箱</span>
+            <span id="profile-email-inline">user@example.com</span>
+          </div>
+          <div class="line">
+            <span>通知设置</span>
+            <span>邮件通知开启</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：使用统计 -->
+      <aside class="profile-aside">
+        <h2>租赁统计</h2>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="num">8</div>
+            <div class="label">累计订单</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">3</div>
+            <div class="label">进行中</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">12</div>
+            <div class="label">总租赁天数</div>
+          </div>
+        </div>
+        <p class="profile-tip">上述数据为示例，可在接入后端后由接口返回真实统计。</p>
+        <a class="btn full" href="orders.html">查看我的订单</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="copy">© 2025 校园运动装备租赁</div>
+  </footer>
+
+  <script>
+    // 从 localStorage 读取登录信息，填充个人信息
+    const raw = window.localStorage.getItem('sports_user');
+    if (raw) {
+      try {
+        const user = JSON.parse(raw);
+        const email = user.email || '未填写';
+        const stu = user.studentId || '未填写';
+
+        document.getElementById('profile-email').textContent = email;
+        document.getElementById('profile-email-inline').textContent = email;
+        document.getElementById('profile-stu').textContent = '学号：' + stu;
+
+        const avatar = document.getElementById('profile-avatar');
+        avatar.textContent = email.charAt(0).toUpperCase();
+      } catch (e) {}
+    }
+
+    document.getElementById('btn-logout')?.addEventListener('click', () => {
+      if (confirm('确认退出当前账号？')) {
+        window.localStorage.removeItem('sports_user');
+        location.href = 'login.html';
+      }
+    });
+  </script>
+</body>
+</html>
